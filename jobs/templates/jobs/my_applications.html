@@ -1,0 +1,17 @@
+{% extends 'jobs/base.html' %} {% block content %}
+<h2>My Applications</h2>
+
+{% if applications %}
+<ul>
+  {% for app in applications %}
+  <li>
+    <a href="{% url 'job_detail' app.job.pk %}">{{ app.job.title }}</a>
+    at {{ app.job.company }}
+    <br />
+    <small>Applied on {{ app.date_applied|date:"Y-m-d H:i" }}</small>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>You haven’t applied to any jobs yet.</p>
+{% endif %} {% endblock %}

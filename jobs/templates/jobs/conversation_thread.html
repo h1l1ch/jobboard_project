@@ -1,0 +1,24 @@
+{% extends 'jobs/base.html' %} {% block content %}
+<h2>🧵 Conversation with {{ other_user.username }} about "{{ job.title }}"</h2>
+
+<div class="messages">
+  {% for message in messages %}
+  <div
+    style="margin-bottom: 1em; {% if message.sender == user %}text-align: right;{% endif %}"
+  >
+    <strong>{{ message.sender.username }}</strong><br />
+    {{ message.content }}<br />
+    <small>{{ message.timestamp|date:"Y-m-d H:i" }}</small>
+  </div>
+  {% empty %}
+  <p>No messages yet.</p>
+  {% endfor %}
+</div>
+
+<form method="post">
+  {% csrf_token %} {{ form.as_p }}
+  <button type="submit">Send</button>
+</form>
+
+<p><a href="{% url 'inbox' %}">← Back to Inbox</a></p>
+{% endblock %}

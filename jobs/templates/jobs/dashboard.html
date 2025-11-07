@@ -1,0 +1,12 @@
+{% extends "jobs/base.html" %} {% block content %}
+<h1>Welcome, {{ user.username }}!</h1>
+
+<div>
+  <p><a href="{% url 'job_create' %}">➕ Post a New Job</a></p>
+  <p><a href="{% url 'dashboard_my_jobs' %}">📄 View Your Posted Jobs</a></p>
+  <p><a href="{% url 'edit_profile' %}">📝 Edit Your Profile</a></p>
+  <p><a href="{% url 'job_list' %}">🔍 Browse All Jobs</a></p>
+  <p><a href="{% url 'my_applications' %}">📂 View My Applications</a></p>
+  <p><a href="{% url 'inbox' %}">📥 View Messages</a></p>
+</div>
+{% endblock %}

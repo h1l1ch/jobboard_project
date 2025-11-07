@@ -1,0 +1,25 @@
+{% extends 'jobs/base.html' %} {% block content %}
+<h2>Your Posted Jobs</h2>
+
+{% if jobs %}
+<ul>
+  {% for job in jobs %}
+  <li>
+    <strong>{{ job.title }}</strong> — {{ job.company }} ({{ job.location }})
+    <br />
+    <small>Posted on {{ job.date_posted|date:"Y-m-d H:i" }}</small><br />
+
+    <a href="{% url 'job_detail' job.pk %}">🔍 View</a> |
+    <a href="{% url 'job_edit' job.pk %}">✏️ Edit</a> |
+    <a href="{% url 'job_delete' job.pk %}">🗑️ Delete</a> |
+    <a href="{% url 'job_applications' job.pk %}">📄 View Applicants</a>
+  </li>
+  <hr />
+  {% endfor %}
+</ul>
+{% else %}
+<p>You haven’t posted any jobs yet.</p>
+{% endif %}
+
+<p><a href="{% url 'dashboard' %}">← Back to Dashboard</a></p>
+{% endblock %}

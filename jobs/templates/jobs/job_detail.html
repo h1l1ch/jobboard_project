@@ -1,0 +1,31 @@
+{% extends 'jobs/base.html' %} {% block content %}
+<h2>{{ job.title }}</h2>
+<p><strong>Company:</strong> {{ job.company }}</p>
+<p><strong>Location:</strong> {{ job.location }}</p>
+<p><strong>Description:</strong></p>
+<p>{{ job.description }}</p>
+<p>
+  <p><small>Posted by {{ job.posted_by.username|default:"someone" }} on {{ job.date_posted|date:'Y-m-d H:i' }}</small></p>
+</p>
+
+<p><strong>Category:</strong> {{ job.category.name }}</p>
+
+<!-- Add Edit/Delete links here -->
+{% if user.is_authenticated and user == job.posted_by %}
+  <p>
+    <a href="{% url 'job_edit' job.pk %}">Edit</a> |
+    <a href="{% url 'job_delete' job.pk %}">Delete</a>
+  </p>
+{% endif %}
+
+{% if user.is_authenticated and user == job.posted_by %}
+  <p><a href="{% url 'job_applications' job.pk %}">📄 View Applications</a></p>
+{% endif %}
+
+<p><a href="{% url 'job_list' %}">← Back to Job Listings</a></p>
+
+{% if user.is_authenticated and user != job.posted_by %}
+  <p><a href="{% url 'apply_job' job.pk %}">Apply for this Job</a></p>
+{% endif %}
+
+{% endblock %}

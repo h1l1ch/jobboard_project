@@ -1,0 +1,42 @@
+{% extends 'jobs/base.html' %} {% block content %}
+<h2>Applicants for "{{ job.title }}"</h2>
+
+{% for application in applications %}
+<div style="border: 1px solid #ccc; padding: 1em; margin-bottom: 1em">
+  <strong>{{ application.applicant.username }}</strong><br />
+  <p>
+    <strong>Bio:</strong> {{ application.applicant.profile.bio|default:"No bio"
+    }}
+  </p>
+  <p>
+    <strong>Cover Letter:</strong><br />
+    {{ application.cover_letter }}
+  </p>
+  {% if application.applicant.profile.resume %}
+  <p>
+    <a href="{{ application.applicant.profile.resume.url }}" target="_blank"
+      >📎 View Resume</a
+    >
+  </p>
+  {% endif %} {% if application.applicant.profile.linkedin %}
+  <p>
+    🔗
+    <a href="{{ application.applicant.profile.linkedin }}" target="_blank"
+      >LinkedIn</a
+    >
+  </p>
+  {% endif %} {% if application.applicant.profile.github %}
+  <p>
+    💻
+    <a href="{{ application.applicant.profile.github }}" target="_blank"
+      >GitHub</a
+    >
+  </p>
+  {% endif %}
+</div>
+{% empty %}
+<p>No one has applied for this job yet.</p>
+{% endfor %}
+
+<p><a href="{% url 'dashboard' %}">← Back to Dashboard</a></p>
+{% endblock %}

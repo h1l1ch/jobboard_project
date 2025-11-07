@@ -1,0 +1,34 @@
+{% extends 'jobs/base.html' %} {% block content %}
+<h2>📥 Inbox</h2>
+
+<a href="{% url 'conversation_thread' msg.job.pk msg.sender.pk %}"
+  >💬 Open Conversation</a
+>
+
+{% if msg.sender != user %}
+<a href="{% url 'conversation_thread' msg.job.pk msg.sender.pk %}"
+  >💬 Open Conversation</a
+>
+{% else %}
+<a href="{% url 'conversation_thread' msg.job.pk msg.recipient.pk %}"
+  >💬 Open Conversation</a
+>
+{% endif %} {% if messages %}
+<ul>
+  {% for msg in messages %}
+  <li>
+    <strong>From:</strong> {{ msg.sender.username }}<br />
+    <strong>Job:</strong>
+    <a href="{% url 'job_detail' msg.job.pk %}">{{ msg.job.title }}</a><br />
+    <strong>Message:</strong> {{ msg.content }}<br />
+    <small>Sent on {{ msg.timestamp|date:"Y-m-d H:i" }}</small>
+    <hr />
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>You have no messages.</p>
+{% endif %}
+
+<p><a href="{% url 'dashboard' %}">← Back to Dashboard</a></p>
+{% endblock %}

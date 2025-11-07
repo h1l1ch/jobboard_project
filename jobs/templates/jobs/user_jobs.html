@@ -1,0 +1,16 @@
+{% extends "jobs/base.html" %} {% block content %}
+<h2>My Job Listings</h2>
+
+{% for job in jobs %}
+<div class="job">
+  <div class="title">
+    <a href="{% url 'job_detail' job.pk %}">{{ job.title }}</a>
+  </div>
+  <div class="company">{{ job.company }} - {{ job.location }}</div>
+  <p>{{ job.description|truncatewords:30 }}</p>
+  <small>Posted on {{ job.date_posted|date:"Y-m-d H:i" }}</small>
+</div>
+<hr />
+{% empty %}
+<p>You haven't posted any jobs yet.</p>
+{% endfor %} {% endblock %}

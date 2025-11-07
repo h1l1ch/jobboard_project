@@ -1,0 +1,10 @@
+{% extends 'jobs/base.html' %} {% block content %}
+<h2>Message {{ recipient.username }} about "{{ job.title }}"</h2>
+
+<form method="post">
+  {% csrf_token %} {{ form.as_p }}
+  <button type="submit">Send</button>
+</form>
+
+<p><a href="{% url 'job_detail' job.pk %}">← Back to Job</a></p>
+{% endblock %}
