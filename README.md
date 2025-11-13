@@ -55,7 +55,7 @@ jobboard_project/
 ## ⚡ Setup Instructions
 
 1️⃣ Clone the Repository
-```bash
+bash
 git clone https://github.com/h1l1ch/jobboard_project.git
 cd jobboard_project
 
